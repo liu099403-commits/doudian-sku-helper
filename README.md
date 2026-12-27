@@ -1,16 +1,16 @@
 # 上款助手 SKU · Windows x64
 
-[下载 1.1.0 完整安装包](https://github.com/liu099403-commits/doudian-sku-helper/raw/refs/heads/main/SKUHelper-1.1.0-win64.zip) · 约 19.6 MB · 无需另装 Python 或 Excel
+[下载 1.2.0 完整安装包](https://github.com/liu099403-commits/doudian-sku-helper/raw/refs/heads/main/SKUHelper-1.2.0-win64.zip) · 约 19.6 MB · 无需另装 Python 或 Excel
 
 每款生成九列 SKU规格表.xlsx 和一张尺码表.png。Excel 包含颜色、尺码、售卖价、库存、商家编码和身高、体重的上下限。支持预览、改规则和备份后更新单款编码。仅处理本地素材，不登录店铺，不上传、不发布。
 
 ## 发给能执行本地命令的桌面助手
 
-> 请按 https://github.com/liu099403-commits/doudian-sku-helper 的 README 在我的 Windows 电脑安装上款助手和 DeepSeek Harness 技能，先核对安装包 SHA256，再安装并运行自检，报告结果。不要修改我的商品素材。
+> 请按 https://github.com/liu099403-commits/doudian-sku-helper 的 README 在我的 Windows 电脑安装或升级上款助手至 1.2.0，同步更新 DeepSeek Harness 技能并保留现有商家编码规则，先核对安装包 SHA256，再安装并运行自检，报告结果。不要修改我的商品素材。
 
 需要本机文件和命令执行权限。普通聊天窗口可参考下面的手动方式。没有为豆包安装专用插件。
 
-## 从 1.0.0 升级
+## 从 1.0.0 或 1.1.0 升级
 
 关闭旧版，从新目录解压并按下方步骤安装。安装器核对原版文件后备份变动项，保留自定义商家编码规则。自定义技能冲突时停止，请先备份并核对。旧版安装包仍在仓库中。
 
@@ -20,9 +20,19 @@
 
 ## 桌面助手安装步骤
 
-1. 下载上面的 ZIP 到新建的临时目录。用 PowerShell Get-FileHash 核对 SHA256，必须等于 `F9A5FE75B41910E3C77BE9D3188D06F4A86FA4DE30C2CFA7F9E79548D5DBB747`。不一致请停止。
+1. 下载上面的 ZIP 到新建的临时目录。用 PowerShell Get-FileHash 核对 SHA256，必须等于 `FF78694FE4580EE731CCD1CC049D8BA65C68BAF9C30890EF8B53D2D03E4EB4CA`。不一致请停止。
 2. 使用 Expand-Archive 完整解压到空目录。进入解压目录，运行 `.\SKUHelper.exe --install`。不需要管理员权限。若同名文件内容冲突，请保留并报告。
-3. 运行 `& "$env:LOCALAPPDATA\DoudianSKU\SKUHelper.exe" --check`，确认显示 SKUHelper 1.1.0 OK。检查桌面快捷方式和 `$HOME\.dsh\skills\doudian-sku-helper\SKILL.md`。仅在这些检查通过后报告安装成功。技能是否已加载需在客户端确认。
+3. 运行 `& "$env:LOCALAPPDATA\DoudianSKU\SKUHelper.exe" --check`，确认显示 SKUHelper 1.2.0 OK。检查桌面快捷方式和 `$HOME\.dsh\skills\doudian-sku-helper\SKILL.md`。仅在这些检查通过后报告安装成功。技能是否已加载需在客户端确认。
+
+## 1.2.0 新功能 · 用一句话设置商家编码
+
+安装后重启 DeepSeek Harness，新建对话，直接发送下面这句话。把目录名、颜色、尺码和期望编码换成自己的例子。
+
+> 我的文件夹名称与货号规则举例：文件夹名称为“g 示例-101 价格123”，里面的红色 XL 的商家编码应该是“示例-101-红色-XL”。以后按这个规则生成，请保存。
+
+示例不需要真实文件夹。上面的规则是 `{货号}-{颜色}-{尺码}`。如果改成“101_XL_红色”，规则就是 `{末段}_{尺码}_{颜色}`，只取基础货号最后一个短横线之后的部分。换成“a新款-992 价格199”后，黑色 2XL 会得到“992_2XL_黑色”。
+
+只想看效果时请写“仅预览，不保存”。要求保存时，确认助手返回“已保存”和正确的模板。无法唯一推断时保留原规则。固定文字前后缀可在桌面窗口设置。此功能支持原有 a 或 g 加空格开头、以空格和价格金额结尾的命名方式，示例不会改变批量筛选条件，也不会改写已有表格。
 
 ## 使用示例
 
